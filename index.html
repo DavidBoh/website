@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desert Terminal — FOSS Systems for Small Business</title>
+<meta name="description" content="Free and open-source BI dashboards, self-hosted AI automation, and Linux migration — built plain, built to last.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B1F1D;
+    --ink-soft:#242A26;
+    --bone:#EDE6D6;
+    --bone-dim:#E3DAC5;
+    --rust:#7A3E28;
+    --rust-bright:#9A5334;
+    --sage:#6B7A5E;
+    --amber:#C98A3B;
+    --ash:#3F4440;
+    --ash-soft:#5B615C;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --serif: 'Lora', Georgia, serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bone);
+    color:var(--ash);
+    font-family:var(--serif);
+    line-height:1.6;
+    font-size:18px;
+  }
+
+  a{color:var(--rust);text-decoration-thickness:1px;}
+  a:hover{color:var(--rust-bright);}
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--sage);
+    outline-offset:3px;
+  }
+
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+
+  header.site{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 24px;
+    max-width:920px;
+    margin:0 auto;
+  }
+  .brand{
+    font-family:var(--mono);
+    font-weight:800;
+    letter-spacing:-0.02em;
+    font-size:18px;
+    color:var(--ink);
+    text-decoration:none;
+  }
+  .brand span{color:var(--rust);}
+  nav.site a{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--ash-soft);
+    text-decoration:none;
+    margin-left:22px;
+    letter-spacing:0.02em;
+  }
+  nav.site a:hover{color:var(--rust);}
+
+  /* HERO / TERMINAL */
+  .hero{padding:32px 0 64px;}
+  .terminal{
+    background:var(--ink);
+    border-radius:8px;
+    box-shadow:0 24px 60px -20px rgba(27,31,29,0.45);
+    overflow:hidden;
+  }
+  .terminal-bar{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:11px 16px;
+    background:var(--ink-soft);
+  }
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block;}
+  .dot.r{background:#C9634B;}
+  .dot.y{background:var(--amber);}
+  .dot.g{background:var(--sage);}
+  .terminal-title{
+    margin-left:8px;
+    font-family:var(--mono);
+    font-size:12px;
+    color:#8A9188;
+  }
+  .terminal-body{
+    padding:28px 24px 34px;
+    font-family:var(--mono);
+    font-size:15px;
+    color:#D7CFC0;
+    min-height:250px;
+  }
+  .terminal-body .prompt{color:var(--sage);}
+  .terminal-body .path{color:var(--amber);}
+  .out{color:#B9C4B4;margin:0 0 4px 0;}
+  .out.dim{color:#7C837C;}
+  .line{margin:0 0 14px 0;white-space:pre-wrap;}
+  .cursor{
+    display:inline-block;width:8px;height:16px;background:var(--amber);
+    vertical-align:-2px;
+    animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+  @media (prefers-reduced-motion: reduce){
+    .cursor{animation:none;}
+  }
+
+  .hero h1{
+    font-family:var(--serif);
+    font-weight:600;
+    font-style:italic;
+    font-size:28px;
+    color:var(--ink);
+    margin:28px 0 6px;
+  }
+  .hero .tagline{
+    color:var(--ash-soft);
+    font-size:17px;
+    max-width:560px;
+  }
+
+  section{padding:52px 0;border-top:1px solid rgba(27,31,29,0.08);}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--sage);
+    margin:0 0 10px;
+  }
+  h2{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:26px;
+    color:var(--ink);
+    margin:0 0 18px;
+  }
+  p{margin:0 0 16px;max-width:640px;}
+
+  /* SERVICES */
+  .services{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin-top:24px;
+  }
+  .card{
+    background:var(--bone-dim);
+    border:1px solid rgba(122,62,40,0.15);
+    border-radius:6px;
+    padding:20px;
+  }
+  .card .file{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--rust);
+    margin:0 0 10px;
+  }
+  .card h3{
+    font-family:var(--serif);
+    font-size:18px;
+    margin:0 0 8px;
+    color:var(--ink);
+  }
+  .card p{font-size:15px;margin:0;color:var(--ash-soft);max-width:none;}
+
+  /* FIELD NOTES / PROOF */
+  .note{
+    border-left:3px solid var(--sage);
+    padding-left:18px;
+    margin-bottom:22px;
+  }
+  .note .meta{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ash-soft);
+    margin-bottom:4px;
+  }
+
+  /* CONTACT */
+  .contact-box{
+    background:var(--ink);
+    color:var(--bone);
+    border-radius:8px;
+    padding:36px 32px;
+    margin-top:20px;
+  }
+  .contact-box h2{color:var(--bone);}
+  .contact-box p{color:#C7BFAF;}
+  .btn{
+    display:inline-block;
+    font-family:var(--mono);
+    font-size:14px;
+    font-weight:500;
+    color:var(--ink);
+    background:var(--amber);
+    padding:12px 20px;
+    border-radius:5px;
+    text-decoration:none;
+    margin-top:6px;
+  }
+  .btn:hover{background:#DDA05C;color:var(--ink);}
+
+  footer{
+    padding:32px 0 48px;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ash-soft);
+  }
+
+  @media (max-width:720px){
+    .services{grid-template-columns:1fr;}
+    .hero h1{font-size:24px;}
+    body{font-size:17px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <a href="#top" class="brand">desert<span>@</span>terminal</a>
+  <nav class="site">
+    <a href="#services">services</a>
+    <a href="#notes">field notes</a>
+    <a href="#contact">contact</a>
+  </nav>
+</header>
+
+<div class="wrap" id="top">
+  <section class="hero" style="border-top:none;">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="terminal-title">guest@desert-terminal: ~</span>
+      </div>
+      <div class="terminal-body" id="term"></div>
+    </div>
+    <h1>FOSS systems for people who'd rather own their tools than rent them.</h1>
+    <p class="tagline">Dashboards, reports, and automation built entirely on free and open-source software — so switching costs nothing, staying costs nothing, and your data never has to leave your own server.</p>
+  </section>
+
+  <section id="services">
+    <p class="eyebrow">what I build</p>
+    <h2>Three ways to stop paying rent on software</h2>
+    <div class="services">
+      <div class="card">
+        <p class="file">services/dashboards.sh</p>
+        <h3>FOSS BI Dashboards</h3>
+        <p>Replace Power BI or a tangle of spreadsheets with Metabase, Superset, or a custom Python/JS dashboard — same reporting, no per-seat license.</p>
+      </div>
+      <div class="card">
+        <p class="file">services/local-ai.sh</p>
+        <h3>Self-Hosted AI Automation</h3>
+        <p>Automation and document search running on your own machine or server. No API bill that grows with your business, no data leaving the building.</p>
+      </div>
+      <div class="card">
+        <p class="file">services/migrate.sh</p>
+        <h3>Linux &amp; FOSS Migration</h3>
+        <p>Move a workstation, a small office, or a single workflow off closed-source tools — at a pace that doesn't disrupt the work already happening.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="notes">
+    <p class="eyebrow">field notes</p>
+    <h2>Recent work</h2>
+    <div class="note">
+      <p class="meta">case study — coming soon</p>
+      <p>The first build documented here will be a donations &amp; attendance dashboard, built entirely on free tools, for a local parish. Check back shortly.</p>
+    </div>
+    <div class="note">
+      <p class="meta">channel — coming soon</p>
+      <p>A video series on switching to Linux without losing a weekend to it, and on what FOSS actually replaces in a small business's toolkit. Link will live here once the first episode is up.</p>
+    </div>
+  </section>
+
+  <section id="contact" style="border-top:none;">
+    <div class="contact-box">
+      <p class="eyebrow" style="color:var(--amber);">get in touch</p>
+      <h2>Tell me what your business is currently paying for.</h2>
+      <p>Send a short note about what you're using now — Excel, Power BI, a paid automation tool, anything — and I'll tell you honestly whether a free alternative would actually serve you better.</p>
+      <a class="btn" href="mailto:hello@desertterminal.example">hello@desertterminal.example</a>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    built with plain HTML, no framework, no tracking, no cookies. hosted on GitHub Pages.
+  </div>
+</footer>
+
+<script>
+(function(){
+  var el = document.getElementById('term');
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var lines = [
+    {type:'cmd', text:'whoami'},
+    {type:'out', text:'reporting analyst by day, FOSS BI consultant on weekends.'},
+    {type:'cmd', text:'ls services/'},
+    {type:'out', text:'dashboards.sh   local-ai.sh   migrate.sh'},
+    {type:'cmd', text:'cat philosophy.txt'},
+    {type:'out', text:'if a tool costs a license fee every year and a free', dim:true},
+    {type:'out', text:'alternative does the same job, that fee is a choice —', dim:true},
+    {type:'out', text:'usually not yours, usually not necessary.', dim:true}
+  ];
+
+  function renderStatic(){
+    var html = '';
+    lines.forEach(function(l){
+      if(l.type === 'cmd'){
+        html += '<p class="line"><span class="prompt">guest@desert-terminal</span>:<span class="path">~</span>$ ' + l.text + '</p>';
+      } else {
+        html += '<p class="out' + (l.dim ? ' dim' : '') + '">' + l.text + '</p>';
+      }
+    });
+    el.innerHTML = html;
+  }
+
+  if(reduced){
+    renderStatic();
+    return;
+  }
+
+  var i = 0;
+  function typeLine(){
+    if(i >= lines.length){
+      var cur = document.createElement('span');
+      cur.className = 'cursor';
+      el.appendChild(cur);
+      return;
+    }
+    var l = lines[i];
+    var p = document.createElement('p');
+    p.className = l.type === 'cmd' ? 'line' : ('out' + (l.dim ? ' dim' : ''));
+    el.appendChild(p);
+
+    var prefix = '';
+    if(l.type === 'cmd'){
+      prefix = '<span class="prompt">guest@desert-terminal</span>:<span class="path">~</span>$ ';
+    }
+    p.innerHTML = prefix;
+
+    var text = l.text;
+    var j = 0;
+    var speed = l.type === 'cmd' ? 28 : 4;
+    (function typeChar(){
+      if(j < text.length){
+        p.innerHTML = prefix + text.slice(0, j+1);
+        j++;
+        setTimeout(typeChar, speed);
+      } else {
+        i++;
+        setTimeout(typeLine, l.type === 'cmd' ? 260 : 90);
+      }
+    })();
+  }
+  typeLine();
+})();
+</script>
+
+</body>
+</html>
